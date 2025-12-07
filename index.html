@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Proyector Financiero | Manu Meta Ads</title>
+<style>
+  :root { --brand: #FF4500; --bg: #0a0a0a; --panel: #111; --border: #333; --text: #eee; --dim: #888; --green: #00E676; --red: #FF1744; }
+  body { font-family: system-ui, -apple-system, sans-serif; background: var(--bg); color: var(--text); margin: 0; padding: 20px; font-size: 14px; line-height: 1.4; }
+  .app { max-width: 650px; margin: 0 auto; padding-bottom: 60px; }
+  h1 { text-align: center; margin: 0 0 5px; text-transform: uppercase; letter-spacing: 1px; font-weight: 900; }
+  h1 span { color: var(--brand); }
+  p.sub { text-align: center; color: var(--dim); margin: 0 0 25px; font-size: 12px; }
+  .tabs { display: flex; gap: 10px; margin-bottom: 20px; }
+  .tab { flex: 1; padding: 12px; background: var(--panel); border: 1px solid var(--border); color: var(--dim); border-radius: 6px; cursor: pointer; font-weight: bold; text-transform: uppercase; font-size: 11px; }
+  .tab.active { background: var(--brand); color: #000; border-color: var(--brand); }
+  .card { background: var(--panel); border: 1px solid var(--border); padding: 15px; border-radius: 8px; margin-bottom: 15px; }
+  .head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px; padding-bottom: 8px; border-bottom: 1px solid #222; }
+  .title { color: var(--brand); font-weight: bold; text-transform: uppercase; font-size: 11px; }
+  .row { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 10px; }
+  label { display: block; color: var(--dim); font-size: 11px; margin-bottom: 4px; }
+  input, select { width: 100%; background: #000; border: 1px solid var(--border); color: #fff; padding: 10px; border-radius: 4px; box-sizing: border-box; font-size: 13px; }
+  input:focus { border-color: var(--brand); outline: none; }
+  small { display: block; color: #555; font-size: 10px; margin-top: 2px; }
+  .btn { width: 100%; background: var(--brand); color: #000; border: none; padding: 15px; font-weight: 900; text-transform: uppercase; border-radius: 6px; cursor: pointer; font-size: 14px; margin-top: 10px; }
+  .res { display: none; margin-top: 25px; border-top: 1px solid var(--border); padding-top: 20px; }
+  .kpi-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-bottom: 20px; }
+  .kpi { background: #151515; border: 1px solid var(--border); padding: 10px; border-radius: 6px; text-align: center; }
+  .kpi.main { grid-column: span 2; border-color: var(--brand); background: #1a0b00; }
+  .kv { font-size: 20px; font-weight: 900; color: #fff; margin: 5px 0; }
+  .kv.big { font-size: 28px; color: var(--brand); }
+  .kl { font-size: 10px; color: var(--dim); text-transform: uppercase; }
+  table { width: 100%; border-collapse: collapse; font-size: 12px; background: var(--panel); margin-top: 10px; }
+  th { text-align: left; color: var(--dim); padding: 8px; border-bottom: 1px solid var(--border); font-size: 10px; text-transform: uppercase; }
+  td { padding: 8px; border-bottom: 1px solid #222; }
+  .good { color: var(--green); } .bad { color: var(--red); }
+  .diag { padding: 10px; text-align: center; border-radius: 4px; font-size: 12px; margin-bottom: 15px; font-weight: bold; }
+  .ok { background: rgba(0,230,118,0.1); color: var(--green); border: 1px solid var(--green); }
+  .risk { background: rgba(255,23,68,0.1); color: var(--red); border: 1px solid var(--red); }
+  footer { text-align: center; margin-top: 40px; font-size: 11px; color: #444; }
+  .hide { display: none; }
+</style>
+</head>
+<body>
+<div class="app">
+  <h1>Manu <span>| Meta Ads</span></h1>
+  <p class="sub">CALCULADORA DE RENTABILIDAD & ESCALA</p>
+  <div class="tabs">
+    <button class="tab active" onclick="sw('leads')">Servicios / Leads</button>
+    <button class="tab" onclick="sw('ecom')">E-Commerce</button>
+  </div>
+  <div id="leads">
+    <div class="card">
+      <div class="head"><span class="title">1. Configuración de Nicho</span></div>
+      <label>Selecciona tu Industria (Carga datos promedio)</label>
+      <select id="ln" onchange="af()">
+        <option value="">-- Manual (Soy Experto) --</option>
+        <option value="re">Inmobiliaria / High Ticket (Cierre 2% - CPL Alto)</option>
+        <option value="hl">Salud / Estética (Cierre 15% - CPL Medio)</option>
+        <option value="b2">Consultoría B2B (Cierre 10% - CPL Alto)</option>
+        <option value="ed">Cursos / Info (Cierre 5% - CPL Bajo)</option>
+      </select>
+    </div>
+    <div class="card">
+      <div class="head"><span class="title">2. Estructura Financiera</span></div>
+      <div class="row">
+        <div><label>Valor Cliente (LTV) $</label><input type="number" id="lt" placeholder="0"></div>
+        <div><label>Margen Real $</label><input type="number" id="lm" placeholder="0"><small>Ganancia por venta</small></div>
+      </div>
+      <label>Gastos Fijos Mensuales $</label><input type="number" id="lf" placeholder="0"><small>Sueldos, alquiler, software...</small>
+    </div>
+    <div class="card">
+      <div class="head"><span class="title">3. Metas y Rendimiento</span></div>
+      <div class="row">
+        <div><label>Tasa Cierre %</label><input type="number" id="lr" placeholder="10"></div>
+        <div><label>Meta Facturación $</label><input type="number" id="lg" placeholder="0"></div>
+      </div>
+      <label>Costo x Lead Actual $ (Opcional)</label><input type="number" id="lc" placeholder="Deja vacío si no tienes data"><small>Si está vacío, calcularemos un estimado ideal.</small>
+    </div>
+    <button class="btn" onclick="cL()">Calcular Estrategia</button>
+    <div id="rl" class="res">
+      <div id="dl" class="diag"></div>
+      <div class="kpi-grid">
+        <div class="kpi main"><div class="kl">Inversión Sugerida</div><div class="kv big" id="vli">$0</div><div class="kl">Para meta de <span id="vlg" style="color:#fff"></span></div></div>
+        <div class="kpi"><div class="kl">CPL Máximo</div><div class="kv" id="vlm" style="color:var(--red)">$0</div><div class="kl">Límite Pérdida</div></div>
+        <div class="kpi"><div class="kl">Chats/Leads</div><div class="kv" id="vlv">0</div><div class="kl">Volumen Mensual</div></div>
+      </div>
+      <div class="card">
+        <div class="title">Proyección de Escenarios (Riesgo vs Escala)</div>
+        <table id="tbl"><thead><tr><th>Caso</th><th>Inv.</th><th>Neto Final</th><th>Estado</th></tr></thead><tbody></tbody></table>
+      </div>
+    </div>
+  </div>
+  <div id="ecom" class="hide">
+    <div class="card">
+      <div class="head"><span class="title">1. Unit Economics</span></div>
+      <div class="row">
+        <div><label>Precio Venta $</label><input type="number" id="ep" placeholder="0"></div>
+        <div><label>Costo Producto $</label><input type="number" id="ec" placeholder="0"><small>Incluye envío</small></div>
+      </div>
+      <div class="row">
+        <div><label>Gastos Fijos $</label><input type="number" id="ef" placeholder="0"></div>
+        <div><label>Meta Ventas $</label><input type="number" id="eg" placeholder="0"></div>
+      </div>
+    </div>
+    <div class="card">
+      <div class="head"><span class="title">2. Métricas Marketing</span></div>
+      <div class="row">
+         <div><label>Tasa Conversión %</label><input type="number" id="ecv" placeholder="1.0"><small>Promedio web</small></div>
+         <div><label>ROAS Actual</label><input type="number" id="ero" placeholder="Opcional"></div>
+      </div>
+    </div>
+    <button class="btn" onclick="cE()">Auditar Tienda</button>
+    <div id="re" class="res">
+      <div id="de" class="diag"></div>
+      <div class="kpi-grid">
+        <div class="kpi main"><div class="kl">Presupuesto Ads</div><div class="kv big" id="vei">$0</div><div class="kl">ROAS Objetivo: <span id="vet" style="color:#fff"></span></div></div>
+        <div class="kpi"><div class="kl">ROAS Mínimo</div><div class="kv" id="vbe" style="color:var(--red)">0x</div><div class="kl">Break-Even</div></div>
+        <div class="kpi"><div class="kl">CPA Máximo</div><div class="kv" id="vec">$0</div><div class="kl">Tope Compra</div></div>
+      </div>
+      <div class="card">
+        <div class="title">Análisis de Rentabilidad Neta</div>
+        <table id="tbe"><thead><tr><th>Escenario</th><th>ROAS</th><th>Profit Final</th><th>Veredicto</th></tr></thead><tbody></tbody></table>
+      </div>
+    </div>
+  </div>
+  <footer>Manu | Meta Ads &copy; 2025</footer>
+</div>
+<script>
+const $=i=>document.getElementById(i), F=n=>"$"+Math.floor(n).toLocaleString();
+function sw(t){ $('leads').className=t=='leads'?'':'hide'; $('ecom').className=t=='ecom'?'':'hide'; 
+document.querySelectorAll('.tab').forEach(b=>b.className='tab'); event.target.className='tab active'; }
+function af(){
+  let n=$('ln').value, r=$('lr');
+  if(n=='re') r.value=2; if(n=='hl') r.value=15; if(n=='b2') r.value=10; if(n=='ed') r.value=5;
+}
+function cL(){
+  let t=+('lt').value, m=+('lm').value, f=+('lf').value, r=+('lr').value/100, g=+('lg').value, uc=+('lc').value;
+  if(!t||!m||!g) return alert("Faltan datos financieros");
+  let sales = Math.ceil(g/t), leads = Math.ceil(sales/r), max = m*r;
+  let cpl = uc>0 ? uc : (max*0.3);
+  let inv = leads*cpl;
+  let d=$('dl'), msg="", css="";
+  if(cpl >= max){ css="risk"; msg="⛔ PÉRDIDA: Tu CPL supera el margen máximo."; }
+  else if(inv+f > g){ css="risk"; msg="⚠️ RIESGO: Costos fijos + Ads comen la ganancia."; }
+  else { css="ok"; msg="✅ ESCALABLE: Margen saludable."; }
+  d.className="diag "+css; d.innerHTML=msg;
+  $('vli').innerText=F(inv); $('vlg').innerText=F(g); $('vlm').innerText=F(max); $('vlv').innerText=leads;
+  let tb=$('tbl'); tb.innerHTML="<thead><tr><th>Caso</th><th>Inv.</th><th>Neto Final</th><th>Estado</th></tr></thead><tbody></tbody>";
+  [{n:"Pesimista",c:1.3}, {n:"Realista",c:1}, {n:"Optimista",c:0.8}].forEach(s=>{
+    let sc = cpl*s.c, si = leads*sc, sn = (sales*m) - si - f;
+    tb.innerHTML+=`<tr><td>${s.n}</td><td>${F(si)}</td><td class="${sn>0?'good':'bad'}">${F(sn)}</td><td class="${sn>0?'good':'bad'}">${sn>0?'✅':'❌'}</td></tr>`;
+  }); $('rl').style.display='block';
+}
+function cE(){
+  let p=+('ep').value, c=+('ec').value, f=+('ef').value, g=+('eg').value, cv=+('ecv').value/100, ur=+('ero').value;
+  if(!p||!c||!g) return alert("Faltan datos");
+  let m = p-c, be = p/m, tr = ur>0 ? ur : Math.max(be*1.5, 2.5);
+  let inv = g/tr, maxCPA = m;
+  let d=$('de'), msg="", css="";
+  if(m<=0){ css="risk"; msg="⛔ ERROR: Costo supera precio."; }
+  else if(be>5){ css="risk"; msg="⚠️ RIESGO ALTO: Necesitas ROAS > 5x."; }
+  else { css="ok"; msg="✅ RENTABLE: Margen correcto para escalar."; }
+  d.className="diag "+css; d.innerHTML=msg;
+  $('vei').innerText=F(inv); $('vet').innerText=tr.toFixed(1)+"x"; $('vbe').innerText=be.toFixed(2)+"x"; $('vec').innerText=F(maxCPA);
+  let tb=$('tbe'); tb.innerHTML="<thead><tr><th>Escenario</th><th>ROAS</th><th>Neto Final</th><th>Veredicto</th></tr></thead><tbody></tbody>";
+  [{n:"Mínimo",r:be}, {n:"Objetivo",r:tr}, {n:"Escala",r:tr*1.2}].forEach(s=>{
+    let si = g/s.r, sn = ((g/p)*m) - si - f;
+    tb.innerHTML+=`<tr><td>${s.n}</td><td>${s.r.toFixed(1)}x</td><td class="${sn>0?'good':'bad'}">${F(sn)}</td><td class="${sn>0?'good':'bad'}">${sn>0?'Rentable':'Riesgo'}</td></tr>`;
+  }); $('re').style.display='block';
+}
+function $(i){return document.getElementById(i)}
+function +(i){return parseFloat($(i).value)||0}
+</script>
+</body>
+</html>
